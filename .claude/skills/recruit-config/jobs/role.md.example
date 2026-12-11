@@ -1,0 +1,63 @@
+# <Role Title> -- Role Playbook (copy to jobs/<role>.md -- gitignored)
+
+Everything specific to one open role: where it lives, what you're looking for, and what you tell people about it. One file per role. Wording for emails comes from `voice.md`; this file supplies the facts.
+
+## Where it lives
+
+- **WaaS job ID(s) to watch:** `<from job_list>` (leave blank to watch every open job)
+- **Public posting:** <url>
+- **Interview process doc:** <url, optional>
+- **Ashby job ID and stage IDs (optional):**
+
+| Stage | Ashby stage ID |
+|-------|----------------|
+| Reached Out | `<id>` |
+| Screen | `<id>` |
+| Interview | `<id>` |
+| Offer | `<id>` |
+| Archived | `<id>` |
+
+## The pitch (facts, not prose)
+
+Three to five true, specific things a strong candidate would care about. The drafts pick from these; they don't invent others.
+
+- <what the company does, in one line>
+- <why this role matters now>
+- <team size / who they'd work with>
+- <comp/equity range, if you share it>
+- <location / remote policy>
+
+## The bar
+
+### Must-haves
+- <e.g. has shipped web product end to end>
+- <e.g. work authorization in the country you hire in>
+
+### Strong signals
+- <e.g. early-stage experience, ownership>
+
+### Not a fit (propose archive, never auto-archive)
+- <e.g. role is clearly different from this one>
+
+### Exceptions
+- <what would make you break the bar -- these always need your explicit OK>
+
+## Hook guidance
+
+One sentence connecting something specific and true about the candidate to this role. Past tense if they've left the company. No superlatives ("perfect fit", "exactly what we need").
+
+## Standard answers
+
+- **Remote?** <your policy>
+- **Interview process?** <your stages>
+- **Visa?** <what you can and can't do>
+- **Timeline?** <typical>
+- **AI in interviews?** <your policy>
+
+## Rounds
+
+| Round | Length | Format | Interviewer(s) |
+|-------|--------|--------|----------------|
+| First call | 30 min | Video | You |
+| Technical | 60 min | <format> | <from user.md> |
+| Final | <length> | <format> | <who> |

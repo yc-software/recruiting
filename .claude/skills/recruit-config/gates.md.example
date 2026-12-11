@@ -1,0 +1,33 @@
+# Holds (copy to gates.md and fill in)
+
+Your rules for when the assistant should stop, flag, or ignore something before drafting. The structure is fixed; the rules are yours. The buckets ship empty on purpose -- every company's bar is different.
+
+Checked on every draft by `preflight.md` step 1. Per-person exceptions go in `people.md` (via `ok <name>: <reason>` / `hold <name>: <reason>, revisit <date>`).
+
+## Hard hold -- no draft, one-line ask instead
+
+<!-- The assistant will not draft. It posts one line: "Hold: <rule>. ok <name>: <reason> to proceed."
+Examples (uncomment / edit / delete):
+- We contacted this person in the last 90 days and they declined.
+- An interviewer has vetoed them.
+- They work at a company we've agreed not to recruit from.
+-->
+
+## Flag but draft -- draft it, and say why you're unsure
+
+<!-- The draft is prepared; the flag shows in the package's Holds/flags line.
+Examples:
+- Their profile hasn't been shared with us yet (we found them, they didn't apply).
+- Needs visa sponsorship we may not offer.
+- Location doesn't match the role and no relocation signal.
+- Prior contact in the last N days with no reply.
+-->
+
+## Not a gate -- don't mention it
+
+<!-- Things that look like holds but aren't, for you. Listing them stops false alarms.
+Examples:
+- A warm intro from someone we trust (skip vetting).
+- They applied to another of our roles before.
+- Former founders whose company has shut down are not "poaching".
+-->

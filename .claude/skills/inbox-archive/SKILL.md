@@ -13,15 +13,7 @@ allowed-tools:
   - mcp__google-workspace__gmail_bulk_archive
 ---
 
-> **Note:** Read `recruit-config/user.md` for the hiring manager's name, email, and preferences. Do not hardcode any user-specific values.
-
-
-**Config**: Read these files before executing — they contain all IDs, tokens, templates, and rules:
-- `recruit-config/user.md` — hiring manager email, Zoom link, office, Slack IDs, noise senders
-- `recruit-config/ashby.md` — source IDs, archive reasons, email style, draft tool rules
-- `recruit-config/waas.md` — WAAS pipeline stages, job IDs, MCP tools` — Slack/Gmail config, source IDs, archive reasons
-- `recruit-config/CLAUDE.local.md` — Slack bot token (gitignored)
-- `recruit-config/jobs/product-engineer.md` — job ID, stage IDs, candidate bar, outreach template, tone rules
+**Read first:** `recruit-config/playbook.md`; your `user.md` (noise senders). Archiving happens only after your explicit OK in a live session; scheduled runs never archive.
 
 # Inbox Archive
 
@@ -40,31 +32,28 @@ gmail_query_emails(user_id: "<hiring manager email from user.md>", query: "in:in
 An email is **safe to archive** if it matches ANY of these:
 
 #### Definitely archive (noise)
-- GitLab MR notifications (merged, assigned, reviewed)
+- Senders on your noise list in `user.md`
 - Ashby stage change notifications ("[Ashby] Candidate X has changed stage")
 - Ashby feedback reminders ("[Ashby] Reminder: Please Submit Your Feedback")
-- Mode analytics reports
 - Calendar accepts/declines from room resources
-- DoorDash, Yelp, Brex expenses, Vercel, TrueUp, Zapier, Handshake
 - Marketing emails (CATEGORY_PROMOTIONS)
 - Self-emails (from hiring manager to hiring manager)
-- Partiful invites (already RSVPd or past events)
-- YC Calendar event updates
+- Event invites already answered or in the past
 
 #### Probably archive (completed)
 - Candidate emails where the hiring manager already replied AND no follow-up needed
   - Scheduling confirmed + calendar invite sent
   - Rejection sent
   - Question answered
-- Vendor emails that are informational (J&J daily updates, Dover sourcing progress)
-- Legal/contracts that are countersigned and done (Coastal agreement)
+- Vendor emails that are informational (e.g. a sourcing vendor's daily update)
+- Contracts that are countersigned and done
 - Ashby application notifications for candidates auto-archived by bot
 
 #### DO NOT archive
 - Any email where the candidate is waiting for the hiring manager's reply
 - Unread emails from candidates
 - Emails requiring a decision (feedback to review, questions to answer)
-- Emails from YC colleagues that need a response
+- Emails from colleagues that need a response
 
 ### Step 3: Present the suggestion — DO NOT ARCHIVE YET
 
@@ -74,17 +63,17 @@ An email is **safe to archive** if it matches ANY of these:
 ### Safe to archive (noise) — {count} emails
 | # | From | Subject | Why |
 |---|------|---------|-----|
-| 1 | GitLab (teammate) | MR !12345 feature_branch (x5) | Already merged |
+| 1 | Code review bot | 5 review notifications | Already merged |
 | 2 | Ashby | Candidate Z applied + archived | Bot handled |
-| 3 | Vercel | Terms of Service update | Marketing |
-| 4 | TrueUp | 7,866 new jobs | Digest |
+| 3 | SaaS vendor | Terms of Service update | Marketing |
+| 4 | Job board | 7,866 new jobs | Digest |
 | ... | | | |
 
 ### Probably safe (completed) — {count} emails
 | # | From | Subject | Why |
 |---|------|---------|-----|
-| 1 | Vendor Contact | YC / Coastal countersigned | Done — contract signed |
-| 2 | Jill (J&J) | Monday update: no new candidates | Informational |
+| 1 | Vendor contact | Agreement countersigned | Done — contract signed |
+| 2 | Sourcing vendor | Monday update: no new candidates | Informational |
 | ... | | | |
 
 ### Keeping (needs action) — {count} emails

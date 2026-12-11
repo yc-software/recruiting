@@ -1,0 +1,30 @@
+# Stages -> Next Steps (copy to stages.md and edit)
+
+Your WaaS kanban is your intent. Moving a candidate to a stage tells the assistant what you want next; this file says what that means. The loops watch for stage moves and prepare the step in the right-hand column as a package (see `approval.md`). Nothing is sent without `s N`.
+
+Clocks drive the morning check-in ("waiting since", nudges, close-outs). Change them to match your process.
+
+| WaaS stage | When a candidate lands here, prepare... | Clock |
+|---|---|---|
+| **In Review** | **Intake gut check** (below) + the first-contact draft (outreach, or a reply if they messaged/applied). Use `ask N` for "promising but unclear". | Surface in the morning check-in until contacted. |
+| **Reached Out** | Nothing new on entry. | No reply after **5** business days -> nudge draft. No reply after **12** -> close-out draft (short, door open) and propose archive. |
+| **Screen** | Scheduling draft with 2-3 real open slots (or confirm the time they offered). Invite only after they confirm. | Invite not accepted 48h before -> flag. After the call: ask you for a verdict the same day. |
+| **Interview** | Scheduling draft for the next round, CCing the interviewer(s) you name in `user.md` for that round. | After each interview: chase interviewer feedback after **1** business day; ask you for a verdict once feedback is in. |
+| **Offer** | Nothing drafted automatically -- offers are yours. Surface daily. | Flag if no movement in **3** days. |
+| **Archived** | If they were contacted and no close-out was sent: draft one (`/reject` tone ladder). | -- |
+
+Add rows for any custom pipeline stages you use. Stage names must match WaaS exactly.
+
+## Intake gut check (on every new In Review add)
+
+Compare the person to your bar in `jobs/<role>.md` and warn in one line when something looks off:
+
+- wrong role for this job, or missing a must-have;
+- looks like a mistaken add (e.g. clicked the wrong person);
+- anything in your `gates.md` "Flag but draft" bucket.
+
+Still prepare the draft unless it's a **Hard hold**. Example line: `Heads up: no frontend work on profile; your bar requires it. Drafted anyway -- x 2 to drop.`
+
+## Prequalify ("promising but unclear")
+
+A short email asking about the specific gap (e.g. "what have you built end to end recently?"). No meeting time offered. Held for `s N` like everything else.

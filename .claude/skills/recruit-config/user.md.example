@@ -1,54 +1,73 @@
-# User Config
+# User Config (copy to user.md -- gitignored)
 
-All user-specific values for the recruiting skills. New users: fill this out and all skills will pick it up.
+All user-specific values for the recruiting skills. Fill this out and every skill picks it up.
 
 ## Hiring Manager
 
-| Key               | Value                                          |
-| ----------------- | ---------------------------------------------- |
-| Name              | Your Name                                      |
-| First name        | Your First Name                                |
-| Email             | you@yourcompany.com                            |
-| Zoom link         | https://zoom.us/my/your-zoom-link              |
-| Office address    | 335 Pioneer Way, Mountain View, CA 94041       |
-| Office short name | Mountain View                                  |
-| Timezone          | America/Los_Angeles                            |
+| Key               | Value                                  |
+| ----------------- | -------------------------------------- |
+| Name              | Your Name                              |
+| First name        | Your First Name                        |
+| Email             | you@yourcompany.com                    |
+| Company           | Your Company                           |
+| Video link        | https://zoom.us/my/your-link           |
+| Office address    | 123 Example St, City, ST 00000         |
+| Office short name | City office                            |
+| Timezone          | America/Los_Angeles                    |
 
-## Slack
+## Loops
+
+| Key                 | Value                                   | Notes |
+| ------------------- | --------------------------------------- | ----- |
+| morning_checkin_at  | 08:00                                   | Local time, weekdays. Set to `off` to disable. |
+| ping_every          | 60m                                     | Default hourly. |
+| working_hours       | 08:00-19:00 Mon-Fri                     | Ping only runs inside these hours. |
+| weekend_ping_every  | off                                     | e.g. `4h`, or `off`. |
+| deliver_to          | terminal                                | `terminal` or `slack` (needs the Slack section below). |
+| auto_gmail_drafts   | false                                   | `true` = loops create Gmail drafts up front for stage-triggered steps. Never sends. See `approval.md` §3. |
+| weekly_funnel       | Monday                                  | Day to add the funnel line to the morning check-in, or `off`. |
+| graduate_after      | off                                     | e.g. `10` unedited approvals before proposing auto-draft for a step type. |
+| never_graduate      | outreach, rejection                     | Step types that always ask. |
+
+## Scheduling preferences (optional -- delete any you don't want enforced)
+
+| Key                    | Value         |
+| ---------------------- | ------------- |
+| First call length      | 30 min        |
+| Later round length     | 60 min        |
+| Bookable hours         | 09:00-17:00   |
+| Buffer between calls   | 0 min         |
+| Invite title           | {Candidate first name} / {Your first name} |
+
+## Interviewers
+
+Used to CC the right people and to chase feedback. Add the round each person runs.
+
+| Name        | Email                 | Round(s)        |
+| ----------- | --------------------- | --------------- |
+| Interviewer | them@yourcompany.com  | Technical       |
+
+## Slack (optional -- only if deliver_to is slack)
 
 | Key                 | Value                                    |
 | ------------------- | ---------------------------------------- |
-| Channel             | #recruit-bot                             |
 | Channel ID          | your-channel-id                          |
-| User ID             | your-slack-user-id                       |
-| Copilot bot user ID | your-bot-user-id                         |
-| Copilot bot token   | Read from `CLAUDE.local.md` (gitignored) |
+| Your user ID        | your-slack-user-id                       |
+| Bot user ID         | your-bot-user-id                         |
+| Bot token           | Read from `CLAUDE.local.md` (gitignored) |
 
-## Ashby
+## Ashby (optional -- only if you use Ashby)
 
 | Key                         | Value                  |
 | --------------------------- | ---------------------- |
 | User ID                     | your-ashby-user-id     |
 | Feedback form definition ID | your-feedback-form-id  |
 
-## Interviewers
+## Noise senders
 
-Team members who conduct interviews. Used by scheduling and reply skills to CC the right people.
-
-| Name           | Email                     | Role                  |
-| -------------- | ------------------------- | --------------------- |
-| Jane Smith     | jane@yourcompany.com      | Technical interview   |
-| John Doe       | john@yourcompany.com      | Hiring manager        |
-
-## Known Noise Senders
-
-Exclude these from inbox checks — they never contain candidate-relevant content.
+Skipped during inbox scans. They never contain candidate-relevant mail.
 
 ```
-theathletic.com
-noreply@modeanalytics.com
 no-reply@github.com
-hello@frontapp.com
-lyftmail.com
-uber.com
+calendar-notification@google.com
 ```

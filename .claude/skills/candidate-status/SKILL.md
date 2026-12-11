@@ -23,15 +23,7 @@ allowed-tools:
   - Bash
 ---
 
-> **Note:** Read `recruit-config/user.md` for the hiring manager's name, email, and preferences. Do not hardcode any user-specific values.
-
-
-**Config**: Read these files before executing — they contain all IDs, tokens, templates, and rules:
-- `recruit-config/user.md` — hiring manager email, Zoom link, office, Slack IDs, noise senders
-- `recruit-config/ashby.md` — source IDs, archive reasons, email style, draft tool rules
-- `recruit-config/waas.md` — WAAS pipeline stages, job IDs, MCP tools` — Slack/Gmail config, source IDs, archive reasons
-- `recruit-config/CLAUDE.local.md` — Slack bot token (gitignored)
-- `recruit-config/jobs/product-engineer.md` — job ID, stage IDs, candidate bar, outreach template, tone rules
+**Read first:** `recruit-config/playbook.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `jobs/*.md`; `ashby.md` if used. Read-only.
 
 # Candidate Status Lookup
 
@@ -62,7 +54,7 @@ From the result, extract:
 - `name`, `primaryEmailAddress`, `position`, `company`, `school`
 - `socialLinks` → find LinkedIn URL
 - `applicationIds` → take the first one
-- `customFields` → look for "YC Bio Summary", "YC Bio Stage", "YC Bio Source"
+- `customFields` → look for any summary/bio fields your Ashby setup uses
 - `profileUrl` → Ashby link
 
 If no results, note "Not in Ashby" and continue with email-only data.
@@ -163,7 +155,7 @@ Skipped: [none / list with reason]
 | **Ashby** | <profile url> |
 | **Background** | <position @ company, school — from Ashby or email> |
 | **Ashby Stage** | <stage> (<Active/Archived>) |
-| **Source** | <how they entered: WAAS, J&J, Applied, Sourced, etc.> |
+| **Source** | <how they entered: WAAS, intro, Applied, Sourced, etc.> |
 | **Calendar** | <event details + responseStatus, or "No upcoming events"> |
 | **Last email (them)** | <date — snippet> |
 | **Last email (hiring manager)** | <date — snippet> |
@@ -184,4 +176,4 @@ For multiple candidates, show one block per candidate.
 4. **Check for email address changes** in the email thread before reporting the email.
 5. **Flag ambiguous situations** — don't guess, tell the hiring manager what you're unsure about.
 6. **Compute days of week correctly.** March 20, 2026 is a Friday. Always verify.
-7. **If Ashby has no background detail**, infer from email threads (J&J intro descriptions, WAAS profiles, the hiring manager's outreach text).
+7. **If Ashby has no background detail**, infer from email threads (intro emails, WAAS profiles, the hiring manager's outreach text).
