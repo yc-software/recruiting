@@ -1,11 +1,12 @@
 # recruit-config -- Shared Config
 
-Skills contain **process**. This folder contains the **rules and data** they run on. Files ending in `.example` are templates: copy them without the suffix and fill them in. The copies are gitignored.
+Skills contain **process**. This folder contains the **rules and data** they run on. Files ending in `.example` are templates. Run `/setup` and it writes the real copies for you by interviewing you (or copy them without the suffix and fill them in by hand). The copies are gitignored.
 
 ```
 recruit-config/
 ├── playbook.md            <- shared operating rules (read first)
 ├── approval.md            <- draft-for-approval contract + reply grammar (s/d/e/x)
+├── config-check.md        <- run by every skill first: is config real, or still a template? -> /setup
 ├── preflight.md           <- the check every draft passes
 ├── waas.md                <- WaaS as record + trigger, tool docs, gotchas
 ├── resolve-candidate.md   <- how to build one view of a candidate across systems
@@ -37,7 +38,7 @@ Copy `jobs/role.md.example` to `jobs/<role>.md` and fill it in. Every skill read
 
 ## Handing the toolkit to someone else
 
-They fill in their own `user.md`, `stages.md`, `gates.md`, run `/voice-setup`, and add their roles. No skill file changes.
+They run `/setup`, which writes their own `user.md`, `stages.md`, `gates.md`, `voice.md` and roles. No skill file changes.
 
 ## Security
 

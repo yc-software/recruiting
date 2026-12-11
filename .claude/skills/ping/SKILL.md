@@ -35,7 +35,7 @@ allowed-tools:
 
 # Ping -- the hourly check
 
-**Read first:** `recruit-config/playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/*.md`; `ashby.md` if you use Ashby.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/*.md`; `ashby.md` if you use Ashby.
 
 **Never sends, archives, moves a stage, or deletes a draft** (`approval.md` §2). It reads, drafts, records, and posts.
 

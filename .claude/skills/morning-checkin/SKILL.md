@@ -41,7 +41,7 @@ allowed-tools:
 
 One post a day, at `morning_checkin_at` from `user.md`, with the work already done. You read it, reply with numbers, and you're through your recruiting for the morning.
 
-**Read first:** `recruit-config/playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/*.md`; `ashby.md` if you use Ashby.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/*.md`; `ashby.md` if you use Ashby.
 
 **This skill never sends, archives, moves a stage or deletes a draft** (`approval.md` §2). When run on a schedule those tools aren't even available. In a live session, your `s N` replies are handled after the post, per `approval.md`.
 

@@ -3,7 +3,7 @@ name: voice-setup
 description: |
   Builds recruit-config/voice.md from the hiring manager's own sent candidate emails, so every
   draft sounds like them. Use when the user says "voice setup", "learn my voice", "make drafts
-  sound like me", on first setup, or when voice.md is missing.
+  sound like me", when voice.md is missing, or when called by /setup.
 allowed-tools:
   - Read
   - Write
@@ -43,3 +43,4 @@ Drafts should sound like the hiring manager, not like a template and not like an
 - Don't store email bodies; store patterns and short quotes.
 - If fewer than ~10 sent candidate emails exist, say so, write a provisional `voice.md`, and rely on the learning loop (`approval.md` §6) to fill it in.
 - Re-run any time; it rewrites the generated sections and keeps the "Learned rules" section.
+- When called from `/setup`, return to it after the voice check instead of ending the session.

@@ -32,7 +32,7 @@ allowed-tools:
 
 # Schedule
 
-**Read first:** `recruit-config/playbook.md`, `approval.md`, `preflight.md`, `waas.md`; your `user.md` (timezone, bookable hours, call lengths, buffer, invite title, video link, interviewers), `stages.md`, `voice.md`, `jobs/*.md`; `ashby.md` if used.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`; your `user.md` (timezone, bookable hours, call lengths, buffer, invite title, video link, interviewers), `stages.md`, `voice.md`, `jobs/*.md`; `ashby.md` if used.
 
 Your scheduling habits are **yours**: everything below that sounds like a preference (hours, lengths, buffers, titles) comes from `user.md`. If a value isn't set, ask once and offer to save it.
 

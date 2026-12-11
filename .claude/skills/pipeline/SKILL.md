@@ -27,7 +27,7 @@ allowed-tools:
 
 # Pipeline
 
-**Read first:** `recruit-config/playbook.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `jobs/*.md`; `ashby.md` if used.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `jobs/*.md`; `ashby.md` if used.
 
 Read-only. To act on anything here, reply with its number and the skill builds a package (`approval.md`).
 

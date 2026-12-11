@@ -29,7 +29,7 @@ allowed-tools:
 
 # Reject -- one-sided decision
 
-**Read first:** `recruit-config/playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `voice.md`, `gates.md`, `jobs/*.md`; `ashby.md` if used.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `voice.md`, `gates.md`, `jobs/*.md`; `ashby.md` if used.
 
 Use when **you** decided not to proceed. Mutual partings (timing, location, both agreed) and "took another offer" are `/reply` -- rejection language is wrong there.
 

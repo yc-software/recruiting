@@ -18,7 +18,7 @@ allowed-tools:
   - mcp__waas__candidate_notes_list
 ---
 
-**Read first:** `recruit-config/playbook.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `jobs/*.md`; `ashby.md` if used. Read-only.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `jobs/*.md`; `ashby.md` if used. Read-only.
 
 # Candidate Brief
 

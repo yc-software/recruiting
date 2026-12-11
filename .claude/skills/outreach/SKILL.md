@@ -28,7 +28,7 @@ allowed-tools:
 
 # Outreach -- first contact
 
-**Read first:** `recruit-config/playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/<role>.md`; `ashby.md` if used.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/<role>.md`; `ashby.md` if used.
 
 ## Procedure
 

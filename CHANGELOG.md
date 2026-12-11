@@ -16,6 +16,9 @@ The toolkit is now written for any founder to run, and the three parts that save
 - **`gates.md.example`**: holds in three buckets -- hard hold, flag but draft, not a gate -- shipped empty for you to fill. Per-person `ok`/`hold` overrides go to `people.md`.
 - **`recruit-config/preflight.md`**: the check every draft passes before you see it -- holds, "already done?", prior contact, facts traceable to the record, right recipient and thread, real open slots, formatting and voice -- then verification after acting.
 - **`/voice-setup`** and **`voice.md.example`**: learns your voice from your own sent candidate emails; edits you make to drafts are offered back as voice rules.
+- **`/setup`**: interviews you and writes every config file itself -- roles, WaaS stages and clocks, holds, voice (via `/voice-setup`), check-in time and ping hours, WaaS/Gmail/Calendar/Slack/Ashby connections, `user.md` -- then generates and (with your OK) installs the cron/launchd entries for the loops. Safe to re-run: shows what's set and only asks about gaps.
+- **`recruit-config/config-check.md`**: every skill checks first whether its config is missing or still a template; in a live session it offers `/setup`, in a scheduled run it posts one "setup incomplete" line and exits.
+- **`CLAUDE.md` and `AGENTS.md`**: tell Claude Code (and other agents) to offer `/setup` on a first session and to start it whenever a skill finds missing or template-only config.
 - **`jobs/role.md.example`**: a generic per-role template (bar, must-haves, pitch, which jobs the loops watch).
 - **Optional `auto_gmail_drafts`** in `user.md`: stage-triggered drafts land in Gmail up front so you can review and send from your phone. Still never sent by the assistant.
 
@@ -26,7 +29,7 @@ The toolkit is now written for any founder to run, and the three parts that save
 - **`/triage`** is now the morning check-in on demand. `/pipeline`, `/outreach`, `/reply`, `/reject`, `/schedule`, `/review-applicants` and the lookup skills follow the approval contract and pre-flight check.
 - **Templates became situation skeletons** filled in your voice, rather than one person's fixed wording. `playbook.md` was cut down to the shared rules.
 - **`user.md.example`** gained loop settings (check-in time, ping interval, working hours, delivery to terminal or Slack, weekly funnel, optional draft graduation) and per-round interviewers.
-- **`README.md`** rewritten around the current process and tooling.
+- **`README.md`** rewritten around the current process and tooling; "Getting started" now leads with `/setup`.
 - **`.gitignore`** now covers `stages.md`, `gates.md`, `voice.md`, `people.md` and `recruit-state/`.
 
 ### Removed

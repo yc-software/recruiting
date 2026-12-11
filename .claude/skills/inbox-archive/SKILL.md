@@ -13,7 +13,7 @@ allowed-tools:
   - mcp__google-workspace__gmail_bulk_archive
 ---
 
-**Read first:** `recruit-config/playbook.md`; your `user.md` (noise senders). Archiving happens only after your explicit OK in a live session; scheduled runs never archive.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`; your `user.md` (noise senders). Archiving happens only after your explicit OK in a live session; scheduled runs never archive.
 
 # Inbox Archive
 

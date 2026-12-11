@@ -28,7 +28,7 @@ allowed-tools:
   - mcp__waas__health_check
 ---
 
-**Read first:** `recruit-config/playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `gates.md`, `jobs/*.md`; `ashby.md` if used.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `gates.md`, `jobs/*.md`; `ashby.md` if used.
 
 Tiers only **propose**. Nothing is archived or messaged until you approve the package (`approval.md`); WaaS messages are held until `s N` in a live session.
 

@@ -36,7 +36,7 @@ allowed-tools:
 
 # Triage -- the morning check-in, on demand
 
-Run the procedure in `.claude/skills/morning-checkin/SKILL.md` (steps 1-5) and present its output. Same packages, same numbering, same reply grammar. Drafts come **in** the packages -- don't stop at counts and ask which category to open.
+Run `recruit-config/config-check.md` first (if it fails, offer `/setup` before anything else). Then run the procedure in `.claude/skills/morning-checkin/SKILL.md` (steps 1-5) and present its output. Same packages, same numbering, same reply grammar. Drafts come **in** the packages -- don't stop at counts and ask which category to open.
 
 Because this is a live session, replies are handled here (`approval.md` §4): `s N` sends and records, `d N` drafts, `x N` drops, and so on.
 

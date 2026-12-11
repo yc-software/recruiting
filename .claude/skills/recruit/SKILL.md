@@ -12,7 +12,7 @@ allowed-tools:
 
 # Recruiting Co-Pilot
 
-**Read first, every session:** `recruit-config/playbook.md`, `recruit-config/approval.md`, `recruit-config/preflight.md`. Then your own config: `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/*.md`, and `ashby.md` if you use Ashby. If any of `user.md`, `stages.md`, `gates.md` or `voice.md` is missing, say which and offer to set it up (copy the `.example`; run `/voice-setup` for voice) before doing anything else.
+**Read first, every session:** `recruit-config/config-check.md`, `recruit-config/playbook.md`, `recruit-config/approval.md`, `recruit-config/preflight.md`. Then your own config: `user.md`, `stages.md`, `gates.md`, `people.md` (if present), `voice.md`, `jobs/*.md`, and `ashby.md` if you use Ashby. If the config check finds anything missing or still template-only, say which in one line and offer `/setup` (it interviews you and writes the files, asking only about the gaps) before doing anything else.
 
 ## The loops (scheduled -- the main event)
 
@@ -38,6 +38,7 @@ Run them unattended with `scripts/recruit-loop.sh` (see README).
 | `/schedule` | "When am I free?" / line up several calls |
 | `/inbox-archive` | Suggest recruiting mail that's safe to archive |
 | `/open-profiles` | Open a list of profile URLs in the browser |
+| `/setup` | First run, or any time: interviews you and writes every config file; only asks about gaps |
 | `/voice-setup` | Learn your writing voice from your sent mail |
 
 ### Routing

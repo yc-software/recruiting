@@ -4,6 +4,18 @@ A recruiting assistant for founders, built as [Claude Code](https://claude.ai/co
 
 What's new in each round is in [CHANGELOG.md](CHANGELOG.md).
 
+## Getting started
+
+```bash
+git clone https://github.com/yc-software/recruiting.git
+cd recruiting
+claude
+```
+
+Then type **`/setup`**. It checks what's configured, interviews you about the rest and writes every config file for you: your roles, what each WaaS stage should trigger and its clocks, your holds, your voice (learned from your own sent mail via `/voice-setup`), check-in time and ping hours, the WaaS, Gmail/Calendar, optional Slack and optional Ashby connections, and the cron/launchd entries that run the loops unattended. It's safe to re-run any time -- it shows what's already set and only asks about the gaps.
+
+You don't need to remember this: on a first session, or whenever a skill finds config missing or still a template, the assistant offers `/setup` before doing anything else (`CLAUDE.md` for Claude Code, `AGENTS.md` for other agents). Prerequisites and the manual steps `/setup` walks you through are under [Setup details](#setup-details).
+
 ## Why this exists
 
 Recruiting is one of the hardest things you do as a founder. The only way to get good at it is to genuinely connect with people -- understand their motivations and skills, and be honest with yourself about whether it's a fit.
@@ -101,6 +113,7 @@ Checked: WaaS (2 jobs, 23), Gmail in/sent/drafts (14d), Calendar -- Skipped: non
 | --- | --- | --- |
 | `/morning-checkin` | The daily post: Needs you today, feedback to chase, waiting on them, Done for you | scheduled; "check-in" |
 | `/ping` | Hourly check of Gmail, your conversations and WaaS stage moves; silent when nothing's new | scheduled; "anything new?" |
+| `/setup` | First run or any time: interviews you, writes every config file, schedules the loops; only asks about gaps | "setup", "get started" |
 | `/voice-setup` | Learns your voice from your sent mail | "learn my voice" |
 | `/recruit` | Router | "recruit", "go" |
 | `/triage` | The morning check-in, on demand | "triage", "what needs me" |
@@ -115,7 +128,9 @@ Checked: WaaS (2 jobs, 23), Gmail in/sent/drafts (14d), Calendar -- Skipped: non
 | `/inbox-archive` | Suggests recruiting mail that's safe to archive | "clean up inbox" |
 | `/open-profiles` | Opens a list of profile URLs | "open these" |
 
-## Setup
+## Setup details
+
+`/setup` does steps 2-5 with you interactively. This section is the reference for what it does, or for doing it by hand.
 
 ### 1. Install Claude Code and clone
 
@@ -155,6 +170,8 @@ Drop the `ashby` entry if you don't use Ashby. To upgrade the WaaS server later:
 
 ### 3. Your config
 
+`/setup` writes these for you. To do it by hand instead:
+
 ```bash
 cd .claude/skills/recruit-config
 cp user.md.example user.md          # you, loop schedule, scheduling preferences
@@ -164,7 +181,7 @@ cp jobs/role.md.example jobs/<your-role>.md   # one per open role
 cp ashby.md.example ashby.md        # only if you use Ashby
 ```
 
-Then in Claude Code run `/voice-setup` to write `voice.md` from your sent mail. All of these are gitignored. See `.claude/skills/recruit-config/README.md` for what each file does.
+Then run `/voice-setup` to write `voice.md` from your sent mail. All of these are gitignored. See `.claude/skills/recruit-config/README.md` for what each file does, and `config-check.md` there for what counts as "still a template".
 
 ### 4. Slack (optional)
 
@@ -199,6 +216,7 @@ Your machine must be awake for cron/launchd to fire. A hosted scheduler that can
 .claude/skills/
 ├── morning-checkin/      <- daily check-in (scheduled)
 ├── ping/                 <- hourly check (scheduled)
+├── setup/                <- first-run setup; safe to re-run
 ├── voice-setup/          <- learns your voice
 ├── recruit/              <- router + global rules
 ├── triage/  pipeline/  review-applicants/
@@ -206,6 +224,7 @@ Your machine must be awake for cron/launchd to fire. A hosted scheduler that can
 ├── candidate-status/  candidate-brief/  inbox-archive/  open-profiles/
 └── recruit-config/       <- rules and your config (see its README)
 scripts/recruit-loop.sh   <- headless runner for the loops
+AGENTS.md, CLAUDE.md      <- agent rules: offer /setup first when config is missing
 recruit-state/            <- run state (gitignored, created on first run)
 ```
 
