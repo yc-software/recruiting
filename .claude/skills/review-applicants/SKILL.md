@@ -1,9 +1,9 @@
 ---
 name: review-applicants
 description: |
-  Review all new inbound applicants across Ashby, WAAS, and inbox. Shows candidates
-  at Application Review who the bot didn't catch, WAAS applicants needing response,
-  and new inbox applications — all in one view with recommendations. Use when the user
+  Review all new inbound applicants across WaaS, Ashby (if used) and inbox. Shows WaaS
+  applicants needing response, Ashby candidates at application review, and new inbox
+  applications — all in one view with recommendations. Use when the user
   says "show me applicants", "review inbound", "who applied", "new candidates".
 allowed-tools:
   - Bash
@@ -28,15 +28,9 @@ allowed-tools:
   - mcp__waas__health_check
 ---
 
-> **Note:** Read `recruit-config/user.md` for the hiring manager's name, email, and preferences. Do not hardcode any user-specific values.
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `approval.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `gates.md`, `jobs/*.md`; `ashby.md` if used.
 
-
-**Config**: Read these files before executing — they contain all IDs, tokens, templates, and rules:
-- `recruit-config/user.md` — hiring manager email, Zoom link, office, Slack IDs, noise senders
-- `recruit-config/ashby.md` — source IDs, archive reasons, email style, draft tool rules
-- `recruit-config/waas.md` — WAAS pipeline stages, job IDs, MCP tools` — Slack/Gmail config, source IDs, archive reasons
-- `recruit-config/CLAUDE.local.md` — Slack bot token (gitignored)
-- `recruit-config/jobs/product-engineer.md` — job ID, stage IDs, candidate bar, outreach template, tone rules
+Tiers only **propose**. Nothing is archived or messaged until you approve the package (`approval.md`); WaaS messages are held until `s N` in a live session.
 
 # Review Applicants
 
@@ -48,7 +42,7 @@ Pull from all three:
 
 1. **Ashby** — active applications at Application Review (bot didn't catch)
 2. **WAAS** — applicants needing response (via API or inbox emails)
-3. **Inbox** — WAAS application emails, Ashby notifications, J&J intros, cold inbound
+3. **Inbox** — WAAS application emails, Ashby notifications, intros, cold inbound
 
 Deduplicate across sources. Each candidate appears once.
 
@@ -58,7 +52,7 @@ Deduplicate across sources. Each candidate appears once.
 
 Run `health_check()` first. If the response is `WAAS_API: expired` or `WAAS_API: error`, note "WAAS API unavailable — showing Ashby + inbox data only" in the summary header and skip WAAS-specific steps.
 
-### Step 1: Pull Ashby Application Review candidates
+### Step 1: Pull Ashby application-review candidates (if Ashby is used)
 
 ```
 application_list(status: "Active", jobId: "<job ID from recruit-config/jobs/ for this role>", limit: 100)
@@ -66,7 +60,7 @@ application_list(status: "Active", jobId: "<job ID from recruit-config/jobs/ for
 
 Filter to candidates at **Application Review** stage. These are candidates the auto-archive bot didn't catch — the hiring manager needs to review them.
 
-Also check other jobs (Investment Associate, Design Engineer, etc.) if the hiring manager has multiple open roles.
+Check every open job, not just one role.
 
 ### Step 2: Pull WAAS applicants
 
@@ -87,9 +81,9 @@ Results are ordered by `applied_at` descending (newest first).
 
 When you need richer profile data for multiple candidates, use `candidate_batch(short_ids)` (max 25 per call) instead of individual `candidate_show` calls.
 
-**Job filtering**: If the user asks to focus on a specific role (e.g., "just PE applicants"), filter by `job_id`. Job IDs are discovered from the `applied_jobs` array in the initial unfiltered response — extract unique job id/title pairs, then use the ID for follow-up queries:
+**Job filtering**: If the user asks to focus on a specific role (e.g., "just the engineering applicants"), filter by `job_id`. Job IDs are discovered from the `applied_jobs` array in the initial unfiltered response — extract unique job id/title pairs, then use the ID for follow-up queries:
 ```
-mcp__waas__applicant_list(needs_response: true, job_id: 41302)
+mcp__waas__applicant_list(needs_response: true, job_id: <job_id>)
 ```
 
 **Date filtering**: To scope to recent applicants:
@@ -99,7 +93,7 @@ mcp__waas__applicant_list(needs_response: true, since: "2026-03-15T00:00:00Z")
 
 **Combining filters**:
 ```
-mcp__waas__applicant_list(needs_response: true, job_id: 41302, since: "2026-03-15T00:00:00Z")
+mcp__waas__applicant_list(needs_response: true, job_id: <job_id>, since: "2026-03-15T00:00:00Z")
 ```
 
 The API returns full candidate profiles: name, email, role, experience, location, applied_at, applied_jobs, state, company_messaged_at, profile_url, us_authorized, us_visa_sponsorship, positions, educations.
@@ -110,7 +104,7 @@ For each WAAS applicant, use these fields for tiering:
 - `applied_jobs[].title` → which role they applied for
 - `positions` → work history (company names, titles, tenure)
 - `educations` → schools and degrees
-- `profile_url` → link to their full WAAS profile on Bookface
+- `profile_url` → link to their full WaaS profile
 - `applied_at` → how long they've been waiting
 
 If the API call fails (no creds, token expired), fall back to inbox:
@@ -121,7 +115,7 @@ gmail_query_emails(user_id: "<hiring manager email from user.md>", query: "in:in
 ### Step 3: Pull inbox applications
 
 ```
-gmail_query_emails(user_id: "<hiring manager email from user.md>", query: "in:inbox (from:workatastartup@ycombinator.com OR from:notifications@ashbyhq.com OR from:jill@jackandjill.ai) newer_than:7d", max_results: 20)
+gmail_query_emails(user_id: "<hiring manager email from user.md>", query: "in:inbox (from:workatastartup@ycombinator.com OR from:notifications@ashbyhq.com) newer_than:7d", max_results: 20)
 ```
 
 Filter to application-related emails only (not stage changes, feedback reminders, etc.).
@@ -137,7 +131,7 @@ For each candidate, present:
 - **Role @ Company** (from Ashby)
 - **School** (from Ashby)
 - **Location** (from Ashby)
-- **Source** (Applied/Ashby, WAAS score, J&J intro, cold inbound)
+- **Source** (Applied/Ashby, WAAS score, intro, cold inbound)
 - **Work auth** (from application form answers if available — check the Ashby notification email)
 - **Flags** — needs visa, multiple applications, intern-level, non-technical role
 
@@ -147,8 +141,8 @@ Group into three tiers based on observable signals. **Do NOT evaluate subjective
 
 Read the **candidate bar** from the job playbook (`recruit-config/jobs/`) for the role the candidate applied to. Use the hard requirements, auto-archive rules, strong signals, and exception candidates defined there to tier each candidate.
 
-#### Auto-archive (clear dealbreakers)
-Apply the auto-archive criteria from the job playbook. Additionally, flag for hiring manager review (do not auto-archive) candidates where work authorization or location is unclear — absence of information is not a dealbreaker.
+#### Propose archive (clear dealbreakers)
+Apply the "not a fit" criteria from the job playbook. Additionally, flag for hiring manager review (do not auto-archive) candidates where work authorization or location is unclear — absence of information is not a dealbreaker.
 
 #### Worth reviewing (mixed signals, hiring manager decides)
 Apply the job playbook's criteria. Candidates who partially match the hard requirements or have mixed signals belong here for the hiring manager to decide.
@@ -159,7 +153,7 @@ Apply the strong signals and exception candidate criteria from the job playbook.
 ### GATE — Do not present results until this is complete
 
 Verify you have completed ALL of:
-1. Ashby Application Review pulled — ALL open jobs, not just Product Engineer
+1. Ashby application review pulled (if used) — ALL open jobs
 2. WAAS applicants pulled (needs_response + all active), or noted as unavailable
 3. Inbox applications scanned and cross-referenced
 4. All candidates deduplicated across sources
@@ -171,9 +165,9 @@ Your output MUST start with a "Sources checked" line. If any source was skipped,
 
 ```
 ## Applicant Review (as of {date})
-Sources: Ashby ({count} at App Review) + WAAS ({count} needs response, by job: PE={n}, IA={n}, Ops={n}) + Inbox ({count} new)
+Sources: Ashby ({count} at App Review) + WAAS ({count} needs response, by job: {job}={n}, ...) + Inbox ({count} new)
 
-### Auto-archive ({count})
+### Propose archive ({count})
 | # | Name | Background | Location | Why |
 |---|------|-----------|----------|-----|
 | 1 | Candidate A | QA Analyst @ TechCorp | Remote | Non-engineering background |
@@ -192,18 +186,18 @@ Sources: Ashby ({count} at App Review) + WAAS ({count} needs response, by job: P
 | 6 | Candidate F | Full-stack eng | SF | WAAS (82) | High score, sent message |
 
 **Actions:**
-- "archive 1-2" → archive the auto-archive tier in Ashby
+- "archive 1-2" → build an archive package for those (WaaS archive + note, Ashby if used), then `s` to execute
 - "pass on 3" → archive specific candidate
-- "reach out to 6" → draft outreach email
+- "reach out to 6" → `/outreach` package (held for `s`)
 - "tell me more about 5" → pull full profile
 ```
 
 ### Step 8: Wait for the hiring manager's decisions
 
 The hiring manager will go through the list and say things like:
-- "archive all the auto-archives" → batch archive in Ashby + WAAS
+- "archive all the proposed archives" → one archive package covering them
 - "pass on 3 and 4" → archive specific candidates
-- "reach out to 6" → draft and send message via WAAS
+- "reach out to 6" → `/outreach` package via WaaS message, held for `s`
 - "tell me more about 5" → use `/candidate-brief`
 
 ### Step 9: Execute WAAS actions
@@ -230,14 +224,11 @@ mcp__waas__candidate_messages_list(short_id: "{short_id}")
 
 **Batch archive**: Call `mcp__waas__candidate_status_update` for each short_id.
 
-**Confirm before acting**: Always show the hiring manager exactly what you're about to do before executing write actions. Present the action, wait for approval, then execute.
+**Confirm before acting**: every write is a package (`approval.md`). Present it, wait for `s N` in a live session, execute, then write a dated WaaS note and read it back.
 
-## Gmail & Calendar Rules
+## Gmail & Calendar
 
-- **ASCII only in emails.** No em dashes, curly quotes, or unicode. Use `--` instead of em dashes and straight quotes. The plain-text Gmail MCP tool mangles unicode into garbage.
-- **Phone screen calendar invites** use the title `<Candidate First Name> and Ryan` -- no "Phone Screen" label. Later stages (tech screen, onsite, partner) include the stage name.
-- **Use `mcp__claude_ai_Gmail__gmail_create_draft`** (not `mcp__gmail-drafts__gmail_create_draft`) when creating email drafts. Set `contentType: "text/html"` and use `<p>` tags. The `gmail-drafts` tool only supports `text/plain` which hard-wraps lines at 78 characters, making emails look broken.
-- **Never create calendar invites until the candidate confirms the time.** Send the outreach or scheduling email first, wait for the candidate to reply confirming, then create the calendar event. Sending an unsolicited calendar invite before confirmation is presumptuous and creates a bad impression.
+See `playbook.md` -> Tools and formatting.
 
 ## Resume Deep Review
 
@@ -246,7 +237,7 @@ When the hiring manager asks for a deep review:
 1. Pull resumes for all Application Review candidates using `candidate_get_resume`
 2. Download PDFs to /tmp/ and read them
 3. Update Ashby notes with resume details for each candidate (use plain text, no HTML)
-4. Tier candidates based on the PE rubric
+4. Tier candidates against the bar in `jobs/<role>.md`
 5. Present the tiered results with background summaries
 
 Always check for fraud signals:

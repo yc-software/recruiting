@@ -1,6 +1,10 @@
-# WAAS — Pipeline Config
+# WaaS -- Record, Trigger and Tools
 
-WAAS pipeline stages and job IDs for the MCP tools.
+## WaaS is the record and the trigger
+
+- **Record.** Every candidate action gets a dated WaaS note (`candidate_note_create`), read back to verify. Before proposing or drafting anything for a candidate, read their notes (`candidate_notes_list`) and the open-drafts list, and don't redo what's recorded. Ashby, if you use it, is a mirror.
+- **Trigger.** Moving a candidate between stages on the WaaS kanban is how the hiring manager says what they want next. The loops snapshot every job's board (`pipeline_show`) into `recruit-state/ping-state.json`; a candidate whose stage differs from the snapshot gets the step that `stages.md` assigns to the new stage, prepared as a package (`approval.md`).
+- **Jobs.** Discover your jobs with `job_list` at run time. Don't hardcode job IDs in skills; if you want to limit which jobs the loops watch, list them in `jobs/<role>.md`.
 
 ## Pipeline Stages (same for all jobs)
 
@@ -30,15 +34,6 @@ Setting only `state` updates the company-level status but doesn't move them in t
 | Move to interview | `interviewing` | `Interview`          |
 | Move to offer     | `offer`        | `Offer`              |
 | Archive           | `archived`     | (no pipeline change) |
-
-## Active Jobs
-
-| Job                                           | ID    | Notes                |
-| --------------------------------------------- | ----- | -------------------- |
-| Product Engineer, Post Batch                  | 41302 | Main PE role         |
-| Product Engineer, Applications Operations     | 92543 | Apps & Ops PE role   |
-| Software Product Design Engineer              | —     | Design engineer role (may not be on WAAS) |
-| Investment Associate & Product Engineer       | 87931 | IA+PE combo role     |
 
 ## Job Postings (create / edit)
 
@@ -109,8 +104,8 @@ Use `mcp__waas__*` tools:
 - **Pre-flight**: Run `health_check` before any skill that depends on WAAS data
 - **Compact mode for triage**: Always use `applicant_list(compact: true)` for first-pass scanning (triage, pipeline, review-applicants). Returns ~60% smaller payloads that fit within tool result limits. Use full mode (no compact) only when you need email addresses, full work history, or complete looking_for text for a deep dive.
 - **Batch lookups**: Use `candidate_batch(short_ids)` instead of multiple `candidate_show` calls (max 25)
-- **WAAS as messaging channel**: Use `candidate_message_send` for WAAS-only candidates instead of Gmail — messages appear as emails to the candidate
-- **Dual-system sync**: When a candidate is in both WAAS and Ashby, update both systems (state in WAAS, stage in Ashby)
+- **WAAS as messaging channel**: Use `candidate_message_send` for WAAS-only candidates instead of Gmail — messages appear as emails to the candidate. There is no WaaS draft object: the message text is held in the package until `s N` in a live session (`approval.md` §2). Scheduled runs never call `candidate_message_send`.
+- **Dual-system sync**: When a candidate is in both WAAS and Ashby (optional), write WaaS first, then mirror to Ashby
 - **Moving candidates**: Use `pipeline_move` to move candidates between pipeline stages — it works for all candidates. `candidate_status_update` can also update state (reviewing, archived, etc.) on any candidate.
 
 ### Replying to WAAS candidate emails via Gmail

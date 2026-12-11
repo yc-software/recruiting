@@ -12,21 +12,22 @@ Run all sources in parallel where possible.
 
 Before drafting any outreach, determine which of three categories the candidate is in. This decides whether the next message is a reply or cold outreach — and skipping this step is the most common way to misframe a draft.
 
-Run two calls in parallel:
+Run in parallel:
 1. `mcp__waas__candidate_messages_list(short_id)` — WAAS conversation
-2. `application_info(applicationId)` — Ashby application (if known)
+2. `mcp__waas__candidate_notes_list(short_id)` — WAAS notes (the record of what's been done)
+3. `application_info(applicationId)` — Ashby application (if Ashby is configured and the ID is known)
 
 Then label:
 
 | Category               | Signal                                                                                                                 | Channel for outreach                          |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| **Applied**            | Ashby `appliedViaJobPostingId` non-null OR `submitterUserAgent` non-null OR a WAAS "X applied for Y" email is in Gmail | Reply on the application thread               |
-| **Direct-messaged YC** | WAAS messages has any `from_candidate: true` entry, AND not Applied                                                    | Reply via `mcp__waas__candidate_message_send` |
+| **Applied**            | WaaS shows an application to your job, OR Ashby `appliedViaJobPostingId` / `submitterUserAgent` non-null, OR a WAAS "X applied for Y" email is in Gmail | Reply on the application thread               |
+| **Direct-messaged you** | WAAS messages has any `from_candidate: true` entry, AND not Applied                                                    | Reply via `mcp__waas__candidate_message_send` |
 | **Sourced** (pure)     | No candidate-initiated messages AND not Applied                                                                        | Cold outreach via WAAS message                |
 
 **Important gotchas:**
 - Ashby `sourceType: Sourced` is NOT the same as the "Sourced" category above. Ashby labels both pure-sourced AND WAAS-direct-message candidates as `sourceType: Sourced`. Only `candidate_messages_list` distinguishes them.
-- Absence of a Gmail "X applied for Y" notification does NOT mean the candidate has not contacted YC. WAAS direct-messages (candidate clicks "Message YC" on a profile rather than Apply on a posting) do not generate Gmail notifications and do not set `appliedViaJobPostingId` — they will look like pure sourcing unless you check messages.
+- Absence of a Gmail "X applied for Y" notification does NOT mean the candidate has not contacted you. WAAS direct-messages (candidate messages your company from its profile rather than Apply on a posting) do not generate Gmail notifications and do not set `appliedViaJobPostingId` — they will look like pure sourcing unless you check messages.
 - Triage output that says `Applied: <job>` is descriptive, not authoritative — it can reflect a scoring/job-match inference, not a formal application event. Verify with `application_info` before treating the candidate as an applicant.
 
 ## Step 1: Identify the candidate
@@ -57,7 +58,7 @@ mcp__waas__candidate_messages_list(short_id: "{short_id}")
 ```
 Returns: conversation history with sender_name, from_candidate flag, message text, timestamps.
 
-### Ashby
+### Ashby (if configured)
 ```
 candidate_search(name: "Candidate Name")
 → candidate_info(id: candidate_id)
@@ -65,7 +66,7 @@ candidate_search(name: "Candidate Name")
 ```
 Returns: Ashby stage, application status, interview schedule, source, custom fields.
 
-### Ashby Feedback (if applicationId known)
+### Ashby Feedback (if configured and applicationId known)
 ```
 application_feedback_list(applicationId: app_id)
 ```

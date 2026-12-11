@@ -1,109 +1,46 @@
-# Recruiting Skills — Architecture
+# recruit-config -- Shared Config
 
-## Overview
-
-A suite of Claude Code skills that act as a recruiting co-pilot. Manages the full hiring loop: sourcing, outreach, scheduling, interviewing, and pipeline management — across Ashby (ATS), Gmail, Google Calendar, Slack, and WAAS.
-
-## Prerequisites
-
-### MCP Servers
-
-These skills rely on MCP (Model Context Protocol) servers for external API access. Each must be installed and configured in your Claude Code MCP settings.
-
-| MCP Server | Purpose | Source | Notes |
-|------------|---------|--------|-------|
-| **Google Workspace** (`google-workspace`) | Gmail read/query/archive, Calendar read | [j3k0/mcp-google-workspace](https://github.com/j3k0/mcp-google-workspace) | Handles Gmail search, email reading, archiving, and calendar queries. Requires Google OAuth. |
-| **Gmail Drafts** (`gmail-drafts`) | Create/send/delete email drafts | Claude AI managed MCP | Write access to Gmail — creating drafts, sending emails, managing labels. Configured via Claude Code MCP settings. |
-| **Google Calendar** (`claude_ai_Google_Calendar`) | Create/update/delete calendar events, find free time | Claude AI managed MCP | Write access to Google Calendar. Configured via Claude Code MCP settings. |
-| **Slack** | Read channels, send messages | Copilot bot token + curl (NOT the Claude AI Slack MCP) | The Claude AI Slack MCP sends as the user (no notifications to the hiring manager). We use curl + the Copilot bot token instead so messages come from "Copilot" and trigger notifications. Bot token stored in `CLAUDE.local.md`. |
-| **Ashby** (`ashby`) | ATS — candidates, applications, pipeline, interview scheduling | [ryankicks/mcp-ashby](https://github.com/ryankicks/mcp-ashby) — fork of [PlenishAI/mcp-ashby](https://github.com/PlenishAI/mcp-ashby) | This fork adds: `interview_schedule_create/update/cancel/list`, `candidate_update`, `candidate_get_resume`. Install: `uv tool install git+https://github.com/ryankicks/mcp-ashby`. Requires `ASHBY_API_KEY` env var. |
-| **WAAS API** (`waas`) | Work at a Startup candidate data | [yc-software/waas-mcp](https://github.com/yc-software/waas-mcp) | MCP server for WAAS candidate profiles, messages, notes, and status updates. Install: `uv tool install git+https://github.com/yc-software/waas-mcp`. Uses OAuth2 PKCE — run `waas login` to authenticate. |
-
-### Claude Code Setup
-
-1. **Install Claude Code** — https://claude.com/claude-code
-2. **Configure MCP servers** — Add Ashby, Google Workspace, Gmail Drafts, and Google Calendar MCPs
-3. **Create secrets file** — `.claude/skills/recruit-config/CLAUDE.local.md` with the Slack Copilot bot token (this file is gitignored)
-4. **Verify Ashby access** — Run `/candidate-status` on a known candidate to confirm the Ashby MCP is working
-
-### Slack Setup
-
-1. **Create a channel** — e.g., `#recruit-bot` for the bot to post to
-2. **Invite the bot** — `/invite @Copilot` in the channel (the bot must be a member to read/write)
-3. **Update config** — Set the channel ID in `ashby.md`
-
-### Ashby Setup
-
-1. **Get API key** — Ashby Settings → API Keys → create a key with read/write access
-2. **Set env var** — `ASHBY_API_KEY=your-key` (or configure in MCP server settings)
-3. **Get job/stage IDs** — Use the Ashby MCP tools (`job_list`, `interview_stage_list`) to find IDs for your job, or copy from an existing job playbook
-
-### Gmail / Calendar
-
-These use Claude AI's managed MCP integrations. When first invoked, Claude Code will prompt for OAuth authorization. No manual setup needed beyond clicking "Allow."
-
-## Config / Data Separation
-
-Skills contain **process** (how to do things). Config contains **data** (IDs, templates, rules).
+Skills contain **process**. This folder contains the **rules and data** they run on. Files ending in `.example` are templates. Run `/setup` and it writes the real copies for you by interviewing you (or copy them without the suffix and fill them in by hand). The copies are gitignored.
 
 ```
-recruit-config/                   <- Shared config (not a skill)
-├── user.md                       <- User-specific: email, Zoom link, office, Slack IDs, noise senders
-├── ashby.md                      <- Org-wide: source IDs, archive reasons, email style, draft tool rules
-├── waas.md                       <- WAAS pipeline stages, job IDs, MCP tools
-├── CLAUDE.local.md               <- Secrets: bot token (GITIGNORED — not checked in)
-├── README.md                     <- This file
+recruit-config/
+├── playbook.md            <- shared operating rules (read first)
+├── approval.md            <- draft-for-approval contract + reply grammar (s/d/e/x)
+├── config-check.md        <- run by every skill first: is config real, or still a template? -> /setup
+├── preflight.md           <- the check every draft passes
+├── waas.md                <- WaaS as record + trigger, tool docs, gotchas
+├── resolve-candidate.md   <- how to build one view of a candidate across systems
+├── stages.md.example      -> stages.md   (WaaS stage -> next step + clocks)
+├── gates.md.example       -> gates.md    (hard holds / flag-but-draft / not-a-gate)
+├── voice.md.example       -> voice.md    (written by /voice-setup from your sent mail)
+├── user.md.example        -> user.md     (you, loop schedule, scheduling prefs, Slack)
+├── ashby.md.example       -> ashby.md    (optional -- only if you use Ashby)
+├── people.md                             (created on first ok/hold -- per-person overrides)
+├── CLAUDE.local.md                       (optional -- Slack bot token)
 └── jobs/
-    └── product-engineer.md       <- Complete role playbook:
-                                     • Ashby job ID + pipeline stage IDs
-                                     • Outreach email template
-                                     • Tone & style rules
-                                     • Candidate evaluation bar
-                                     • Slack recommendation format
-                                     • Exception candidate rules
+    └── role.md.example    -> jobs/<role>.md (one per open role)
 ```
 
-## Skills
+Run-time state (last run, handled messages, WaaS board snapshot, open drafts, numbered packages) lives in `recruit-state/` at the repo root, also gitignored.
 
-| Skill | Purpose | Invocation |
-|-------|---------|------------|
-| `recruit` | Router — dispatches to the right skill | "recruit", "candidates" |
-| `recruit-watch` | Background monitor — polls Slack, Gmail, Ashby on a loop | `/loop 10m /recruit-watch` |
-| `outreach` | Draft cold outreach to new candidates | `/outreach Jane Doe` |
-| `reply` | Reply to candidates in existing threads | `/reply John Smith` |
-| `reject` | Draft rejection email, archive in Ashby | `/reject Candidate C` |
-| `triage` | Start-of-day view — inbox, pipeline, what needs action | `/triage` |
-| `pipeline` | Full pipeline status by stage | `/pipeline` |
-| `schedule` | Find calendar availability, batch schedule screens | `/schedule` |
-| `review-applicants` | Review all new inbound applicants | `/review-applicants` |
-| `candidate-status` | Look up a single candidate's full state | `/candidate-status Jane Doe` |
-| `candidate-brief` | Quick one-paragraph background brief | `/candidate-brief Jane Doe` |
-| `inbox-archive` | Suggest safe-to-archive emails | `/inbox-archive` |
+## MCP servers
 
-## Adding a new role
+| Server | Purpose | Notes |
+|--------|---------|-------|
+| **WaaS** (`waas`) | Candidates, messages, notes, stages, jobs | `uv tool install git+https://github.com/yc-software/waas-mcp`, then `waas login`. |
+| **Gmail / Calendar** | Read mail, create drafts, read/create events | Claude's built-in Google integrations. The HTML draft tool is required (see `playbook.md`). |
+| **Ashby** (`ashby`, optional) | ATS mirror, interview schedules, feedback | [ryankicks/mcp-ashby](https://github.com/ryankicks/mcp-ashby). Install: `uv tool install git+https://github.com/ryankicks/mcp-ashby`. Needs `ASHBY_API_KEY`. |
+| **Slack** (optional) | Deliver loop posts, read your replies | Your own bot token via `curl` (posts as the bot so you get notified). Token in `CLAUDE.local.md`. |
 
-1. Create `recruit-config/jobs/your-role.md` with:
-   - Ashby job ID and pipeline stage IDs
-   - Outreach email template (with team facts baked in)
-   - Tone rules and hook examples
-   - Candidate evaluation bar (hard reqs, signals, auto-archive criteria)
-   - Slack recommendation format
-2. All skills will pick it up — they read from config at runtime
+## Adding a role
 
-## Handing to someone else
+Copy `jobs/role.md.example` to `jobs/<role>.md` and fill it in. Every skill reads `jobs/*.md` at run time.
 
-1. Update `ashby.md` with their Slack user ID, email, and channel
-2. Create `CLAUDE.local.md` with their bot token
-3. Update the job playbook template with their intro line and team details
-4. Skills stay the same — all process, no personal data
+## Handing the toolkit to someone else
+
+They run `/setup`, which writes their own `user.md`, `stages.md`, `gates.md`, `voice.md` and roles. No skill file changes.
 
 ## Security
 
-- **Bot token**: Only in `CLAUDE.local.md` which is gitignored (pattern: `**/*CLAUDE.local.md`)
-- **Email addresses**: The hiring manager's work email is in `ashby.md` — semi-public, low risk
-- **Ashby UUIDs**: Internal IDs, useless without API credentials (managed by MCP server)
-- **No candidate PII** is stored in config — all candidate data lives in Ashby/Gmail
-
-## Known remaining hardcoded values
-
-Some skills still have hardcoded email addresses and Ashby IDs inline (in code examples). These should reference `user.md` instead — the config block at the top of each skill tells sessions to read from config. Full deduplication is a future cleanup task.
+- Tokens only in `CLAUDE.local.md` (gitignored).
+- No candidate data is stored in config. `recruit-state/` holds IDs and timestamps only, plus draft text for held packages; it is gitignored.

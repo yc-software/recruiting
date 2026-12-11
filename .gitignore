@@ -2,8 +2,15 @@
 **/CLAUDE.local.md
 **/user.md
 **/ashby.md
+**/stages.md
+**/gates.md
+**/voice.md
+**/people.md
 **/jobs/*.md
 !**/jobs/*.md.example
+
+# Loop run state and logs
+recruit-state/
 
 # Internal-only skills (not shared publicly)
 .claude/skills/make-intros/

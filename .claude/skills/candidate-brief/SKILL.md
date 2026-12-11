@@ -18,8 +18,7 @@ allowed-tools:
   - mcp__waas__candidate_notes_list
 ---
 
-> **Note:** Read `recruit-config/user.md` for the hiring manager's name, email, and preferences. Do not hardcode any user-specific values.
-
+**Read first:** `recruit-config/config-check.md` (if it fails, offer `/setup` before anything else), `playbook.md`, `preflight.md`, `waas.md`, `resolve-candidate.md`; your `user.md`, `jobs/*.md`; `ashby.md` if used. Read-only.
 
 # Candidate Brief
 
@@ -41,7 +40,7 @@ For each candidate, pull from ALL sources in parallel:
 
 ### 1. Ashby profile
 ```
-candidate_search(name) → position, company, school, socialLinks (LinkedIn), customFields (YC Bio Summary)
+candidate_search(name) → position, company, school, socialLinks (LinkedIn), customFields (any bio/summary fields)
 ```
 
 ### 2. Ashby application
@@ -59,7 +58,7 @@ candidate_list_notes(candidateId) → any notes from the hiring manager or inter
 gmail_query_emails(from:candidate, newer_than:21d) → what they've said
 gmail_query_emails(in:sent to:candidate, newer_than:21d) → what the hiring manager said to them
 ```
-Look for: J&J intro descriptions, WAAS profile summaries, the hiring manager's outreach text (which often references specific background details), candidate's own words about what they're looking for.
+Look for: intro emails, WAAS profile summaries, the hiring manager's outreach text (which often references specific background details), candidate's own words about what they're looking for.
 
 ### 5. WAAS notes (if short_id available)
 ```
@@ -81,8 +80,8 @@ For each candidate, present:
 
 <One paragraph brief — 3-5 sentences covering:>
 1. Who they are professionally (current/recent role, what they built)
-2. Why they're relevant to YC (finance + tech overlap, founder background, AI experience, etc.)
-3. How they entered the pipeline (WAAS, J&J, direct outreach, applied) and how long ago
+2. Why they're relevant to the role (against the bar in `jobs/<role>.md`)
+3. How they entered the pipeline (WAAS, intro, direct outreach, applied) and how long ago
 4. Any notable signal from email exchanges (enthusiasm level, competing offers, timeline pressure, questions asked)
 5. Any interviewer feedback or notes if available
 
@@ -96,7 +95,7 @@ For EACH candidate, verify you have queried ALL sources listed in the Procedure 
 ## Rules
 
 1. **Pull from every source.** Don't present a brief based on just Ashby — check email threads for richer context.
-2. **If Ashby has no bio**, synthesize one from the email thread. J&J intros are gold — they contain a full paragraph about the candidate.
+2. **If Ashby has no bio**, synthesize one from the email thread. Intro emails are gold — they often contain a full paragraph about the candidate.
 3. **Include signal, not just facts.** "He said he has competing offers and wants to decide by end of month" is more useful than "Senior SWE at Big Tech Co."
-4. **Flag unknowns.** If you can't find background info, say so: "Background unknown — no Ashby bio, no J&J intro, no WAAS profile. Only data is the hiring manager's outreach email."
+4. **Flag unknowns.** If you can't find background info, say so: "Background unknown — no Ashby bio, no intro, no WAAS profile. Only data is the hiring manager's outreach email."
 5. **Keep it short.** This is for fast triage, not a dossier. One paragraph + metadata line.
