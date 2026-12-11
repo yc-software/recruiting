@@ -2,6 +2,8 @@
 
 A recruiting assistant for founders, built as [Claude Code](https://claude.ai/code) skills. It runs on [Work at a Startup](https://www.workatastartup.com) (WaaS), Gmail and Google Calendar, with optional Slack delivery and optional [Ashby](https://ashbyhq.com).
 
+What's new in each round is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Why this exists
 
 Recruiting is one of the hardest things you do as a founder. The only way to get good at it is to genuinely connect with people -- understand their motivations and skills, and be honest with yourself about whether it's a fit.
@@ -12,15 +14,62 @@ This toolkit takes the operational work off your plate so your time goes to judg
 
 Most recruiting tools wait for you to ask. This one comes to you with the work already done.
 
-1. **Morning check-in** -- every morning, one post that leads with **Needs you today**: numbered items, each with the reason, any holds, and the draft email ready. You answer by number: `s 1, 3` (send), `d 2` (put it in Gmail drafts), `x 4` (drop).
-2. **Hourly ping** -- by default every hour in your working hours, it checks Gmail and the latest messages in conversations you're already in, plus moves on your WaaS board, and drafts whatever's next. When nothing is new, it says nothing.
+1. **Morning check-in** (`/morning-checkin`, scheduled) -- every weekday morning, one post that leads with **Needs you today**: numbered items, each with the reason, any holds, and the draft email ready. Then interviewer feedback to chase, people you're waiting on, and a "Done for you" footer. You answer by number: `s 1, 3` (send), `d 2` (put it in Gmail drafts), `x 4` (drop).
+2. **Hourly ping** (`/ping`, scheduled) -- by default every hour in your working hours, it checks Gmail and the latest messages in conversations you're already in, plus stage moves on your WaaS board, and drafts whatever's next. When nothing is new, it says nothing.
 3. **Drafts waiting for your OK** -- every email is pre-drafted in your voice and held. **Nothing is ever sent without your explicit `s`** -- not by a scheduled run, not by a Slack reply, not by an emoji.
 
 Three ideas hold it together:
 
-- **WaaS is the record and the trigger.** Move a candidate on your WaaS board and the next step is prepared for you (you decide what each stage means in `stages.md`). Every action is written back as a dated WaaS note, so nothing is done twice.
+- **WaaS is the record and the trigger.** Move a candidate on your WaaS board and the next step is prepared for you; you decide what each stage means in `stages.md`. Every action is written back as a dated WaaS note and read back to verify, so nothing is done twice. Ashby, if you use it, is a mirror.
 - **Your rules.** You write your own holds in `gates.md` -- what should stop a draft outright, what should be flagged but still drafted, what isn't a concern. Every draft runs a pre-flight check against them, and against the record (no invented facts, right thread, slots actually free).
 - **Your voice.** `/voice-setup` reads your own sent candidate emails and writes `voice.md`. When you edit a draft, it offers to learn the edit.
+
+## The process, step by step
+
+1. **You decide who.** Add someone to **In Review** on your WaaS board (or name them in a live session). The assistant runs an intake gut check against your role's bar in `jobs/<role>.md` and warns you in one line if the add looks mistaken (wrong role, missing a must-have, something in your `gates.md` flag list).
+2. **It prepares the step.** For each stage move, it builds a package from `stages.md`: why it's pending, holds/flags, the draft, the calendar invite (created only after the candidate confirms a time) and the WaaS note it will write.
+3. **It checks before you see it.** The pre-flight check (`recruit-config/preflight.md`) runs on every draft: holds first, then "already done?" (WaaS notes, open drafts, sent mail, calendar), then the draft itself -- every fact traceable to the record, right recipient and thread, offered slots actually free, your voice.
+4. **You approve.** Reply by number in the terminal or Slack. Sends happen only on `s N` in a live session, or when you hit Send yourself on a Gmail draft.
+5. **It records and verifies.** After any action it writes a dated WaaS note, re-queries to confirm the draft, sent mail, event or stage, and tells you what it verified.
+6. **The clocks keep it moving.** `stages.md` also sets the clocks: nudge after no reply, close-out after longer silence, chase interviewer feedback the day after an interview, flag a stalled offer. Those surface in the morning check-in.
+
+### Default stages (edit in `stages.md`)
+
+| WaaS stage | Prepared on entry | Clock |
+| --- | --- | --- |
+| In Review | Intake gut check + first-contact draft | Shown daily until contacted |
+| Reached Out | -- | Nudge after 5 business days; close-out after 12 |
+| Screen | Scheduling draft with real open slots | Flag an unaccepted invite 48h before; ask for a verdict after the call |
+| Interview | Next-round scheduling draft, CCing that round's interviewers | Chase feedback after 1 business day |
+| Offer | Nothing -- offers are yours | Flag after 3 days without movement |
+| Archived | Close-out draft if they were contacted and never got one | -- |
+
+### Holds and the pre-flight check
+
+`gates.md` ships with three empty buckets for you to fill:
+
+- **Hard hold** -- no draft; one line asking you to confirm (`ok <name>: <reason>` to proceed).
+- **Flag but draft** -- drafted, with the flag shown on the package.
+- **Not a gate** -- things that look like holds but aren't for you; listing them stops false alarms.
+
+Per-person exceptions (`ok ...`, `hold <name>: <reason>, revisit <date>`) are saved to `people.md` and mirrored as WaaS notes.
+
+### Replying
+
+The same words work in the terminal, in Slack and in every skill. Lists work (`s 1, 3`).
+
+| Reply | Meaning |
+| --- | --- |
+| `s N` | Send package N -- every step in it (email, invite if confirmed, WaaS note/stage, Ashby if configured). Live session only. |
+| `d N` | Create or keep the Gmail draft; don't send. |
+| `e N <edit>` | Change the draft and show it again; offers to save the edit as a voice rule. |
+| `x N` | Drop it. Nothing is sent; asks before deleting an existing Gmail draft. |
+| `N b` | Use the alternate hook/option. |
+| `ask N` | Turn it into a short prequalify email about the specific gap. Held for `s`. |
+| `ok <name>: <reason>` | Override a hold for this person. |
+| `hold <name>: <reason>, revisit <date>` | Snooze this person until the date. |
+
+The full contract is in `recruit-config/approval.md`.
 
 ## A morning check-in looks like this
 
