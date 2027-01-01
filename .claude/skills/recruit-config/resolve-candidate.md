@@ -80,8 +80,9 @@ Returns: email threads, last contact, who replied last, draft status.
 
 ### Calendar
 ```
-calendar_get_events(calendarId: "primary", timeMin: 2_weeks_ago, timeMax: 4_weeks_ahead, q: "candidate name")
+calendar_get_events(user_id: "<hiring manager email from user.md>", calendar_id: "primary", time_min: <2 weeks ago>, time_max: <4 weeks ahead>, timezone: "<timezone from user.md>")
 ```
+Then search the returned events for the candidate's name; the tool has no text filter.
 Returns: scheduled interviews, responseStatus (accepted/needsAction/declined).
 
 ### Gmail Drafts
