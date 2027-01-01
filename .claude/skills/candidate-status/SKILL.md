@@ -102,7 +102,7 @@ Cross-reference the draft `threadId` values against the candidate's email thread
 ### Step 6: Calendar lookup
 
 ```
-calendar_get_events(user_id: "<hiring manager email from user.md>", calendar_id: "primary", time_min: <today>, time_max: <4 weeks from today>, timezone: "America/Los_Angeles")
+calendar_get_events(user_id: "<hiring manager email from user.md>", calendar_id: "primary", time_min: <today>, time_max: <4 weeks from today>, timezone: "<timezone from user.md>")
 ```
 
 Search the results for events containing the candidate's name (first name, last name, or full name). For each match, extract:
