@@ -1,8 +1,8 @@
 ---
 name: candidate-status
 description: |
-  Look up the full status of a recruiting candidate by name. Cross-references Ashby, Gmail,
-  Calendar, and Drafts to return a unified view. Use when the user asks "status of X",
+  Look up the full status of a recruiting candidate by name. Cross-references WAAS, Ashby,
+  Gmail, Calendar, and Drafts to return a unified view. Use when the user asks "status of X",
   "where is X", "what's happening with X", or any variation of checking on a candidate.
 allowed-tools:
   - mcp__google-workspace__gmail_query_emails
@@ -162,8 +162,6 @@ Skipped: [none / list with reason]
 | **Draft exists** | <Yes (threadId) / No> |
 | **Days waiting** | <days since candidate's last email, if they're waiting on the hiring manager> |
 | **Action needed** | <what the hiring manager should do next, or "None — ball is in candidate's court"> |
-
-Sources checked: Ashby, Gmail inbox (14d), Gmail sent (14d), Gmail drafts, Calendar (4 weeks)
 ```
 
 For multiple candidates, show one block per candidate.
